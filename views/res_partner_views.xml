@@ -1,0 +1,24 @@
+<odoo>
+    <record id="view_partner_property_form_inherit_credit_control" model="ir.ui.view">
+        <field name="name">res.partner.form.inherit.credit.control</field>
+        <field name="model">res.partner</field>
+        <field name="inherit_id" ref="account.view_partner_property_form"/>
+        <field name="arch" type="xml">
+            <!-- Ensure credit limit controls are always visible under Accounting tab -->
+            <xpath expr="//page[@name='accounting']" position="inside">
+                <group string="Credit Limits &amp; Control" name="custom_credit_control_group">
+                    <group>
+                        <field name="use_partner_credit_limit"/>
+                        <field name="credit_limit" invisible="not use_partner_credit_limit"/>
+                        <field name="credit_overage_threshold_l2" invisible="not use_partner_credit_limit"/>
+                    </group>
+                    <group string="Exposure Metrics">
+                        <field name="open_receivables_amount"/>
+                        <field name="pending_unbilled_orders_amount"/>
+                        <field name="total_credit_exposure"/>
+                    </group>
+                </group>
+            </xpath>
+        </field>
+    </record>
+</odoo>

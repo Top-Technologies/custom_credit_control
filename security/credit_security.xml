@@ -1,0 +1,12 @@
+<odoo>
+    <record id="group_credit_approver_level_1" model="res.groups">
+        <field name="name">Credit Approver - Level 1 (Finance / Sales Lead)</field>
+        <field name="category_id" ref="base.module_category_sales_sales"/>
+    </record>
+
+    <record id="group_credit_approver_level_2" model="res.groups">
+        <field name="name">Credit Approver - Level 2 (Finance Director)</field>
+        <field name="category_id" ref="base.module_category_sales_sales"/>
+        <field name="implied_ids" eval="[(4, ref('group_credit_approver_level_1'))]"/>
+    </record>
+</odoo>

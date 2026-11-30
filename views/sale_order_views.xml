@@ -1,0 +1,65 @@
+<odoo>
+    <record id="view_order_form_inherit_credit_control" model="ir.ui.view">
+        <field name="name">sale.order.form.inherit.credit.control</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_order_form"/>
+        <field name="arch" type="xml">
+            <!-- Header buttons -->
+            <xpath expr="//header" position="inside">
+                <button name="action_approve_credit_override"
+                        string="Approve Credit Override"
+                        type="object"
+                        class="btn-primary"
+                        invisible="state != 'credit_hold'"
+                        groups="custom_credit_control.group_credit_approver_level_1,custom_credit_control.group_credit_approver_level_2"/>
+                <button name="action_reject_credit_override"
+                        string="Reject Credit"
+                        type="object"
+                        class="btn-secondary"
+                        invisible="state != 'credit_hold'"
+                        groups="custom_credit_control.group_credit_approver_level_1,custom_credit_control.group_credit_approver_level_2"/>
+                <button name="action_draft"
+                        string="Reset to Draft"
+                        type="object"
+                        invisible="state not in ('credit_hold', 'credit_rejected')"/>
+            </xpath>
+
+            <!-- Credit Control Tab -->
+            <xpath expr="//notebook" position="inside">
+                <page string="Credit Control" name="credit_control">
+                    <group>
+                        <group string="Credit Exposure">
+                            <field name="open_receivables_snapshot"/>
+                            <field name="pending_unbilled_snapshot"/>
+                            <field name="projected_credit_exposure"/>
+                            <field name="credit_overage_amount"/>
+                            <field name="required_approval_level"/>
+                        </group>
+                        <group string="Override &amp; Audit Trail">
+                            <field name="credit_override_approved"/>
+                            <field name="credit_decision_by_id"/>
+                            <field name="credit_decision_date"/>
+                            <field name="credit_decision_reason"
+                                   required="state == 'credit_hold'"
+                                   readonly="state != 'credit_hold'"/>
+                        </group>
+                    </group>
+                </page>
+            </xpath>
+        </field>
+    </record>
+
+    <!-- Search View Filter for Credit Hold -->
+    <record id="view_sales_order_filter_inherit_credit_control" model="ir.ui.view">
+        <field name="name">sale.order.list.select.inherit.credit.control</field>
+        <field name="model">sale.order</field>
+        <field name="inherit_id" ref="sale.view_sales_order_filter"/>
+        <field name="arch" type="xml">
+            <xpath expr="//filter[@name='my_sale_orders_filter']" position="after">
+                <separator/>
+                <filter string="Credit Hold" name="filter_credit_hold" domain="[('state', '=', 'credit_hold')]"/>
+                <filter string="Credit Rejected" name="filter_credit_rejected" domain="[('state', '=', 'credit_rejected')]"/>
+            </xpath>
+        </field>
+    </record>
+</odoo>
